@@ -2,8 +2,8 @@
 // docs), the files in Storage (tenants/{company}/uploads/{doc}/{file}); the rules let a member touch only their own
 // company. The ingest service turns each file into Markdown, search passages and graph links; a document's text is
 // read back through the chat service (/docs/{id}), never straight from the private bucket.
-import { esc, render, fmtDate } from "./md.js?v=4fdb62121c";
-import * as chat from "./chat.js?v=4fdb62121c";
+import { esc, render, fmtDate } from "./md.js?v=20a92dde4d";
+import * as chat from "./chat.js?v=20a92dde4d";
 
 const EXT = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", doc: "application/msword",
   odt: "application/vnd.oasis.opendocument.text", rtf: "application/rtf", txt: "text/plain", md: "text/markdown" };
