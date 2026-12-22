@@ -3,7 +3,7 @@
 // or the assistant, simply appears here with their name on it. The conversation document carries the state shown:
 //   mode "alison"  Alison is in the thread; pending.dueAt is when the assistant answers if Alison has not
 //   claim          the assistant is writing · feedback { on, state }: the question under the assistant's answer
-import { $, esc, render, sourceCards } from "./md.js?v=69f7b3d34f";
+import { $, esc, render, sourceCards } from "./md.js?v=cab83c857e";
 
 let ctx, T, convId = null, unsub = null, unsubConv = null, msgs = [], conv = null, live = null, busy = false, tick = null, skew = 0;
 const narrow = window.matchMedia("(max-width:900px)"), CLAIM_MS = 150000;
@@ -92,7 +92,7 @@ function pendingBubbles() {
 function feedback() {
   const f = conv && conv.feedback; if (!f || (live && !live.done) || writing()) return "";
   const a = msgs.find((m) => m.id === f.on); if (!a) return "";
-  if (f.state === "asked") return `<p class="note">${esc(T.fbAsked)}</p>`;
+  if (f.state === "requested") return `<p class="note">${esc(T.fbAsked)}</p>`;
   if (f.state !== "open") return "";
   return `<div class="m-feedback" role="group" aria-label="${esc(T.fbQuestion)}"><p>${esc((a.sources || []).length ? T.fbQuestion : T.fbNone)}</p><div><button class="btn btn-primary sm" type="button" data-fb="yes">${esc(T.fbYes)}</button><button class="btn btn-ghost sm" type="button" data-fb="satisfied">${esc(T.fbNo)}</button></div><small>${esc(T.fbMore)}</small></div>`;
 }
