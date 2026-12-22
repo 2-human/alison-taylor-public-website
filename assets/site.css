@@ -1,0 +1,172 @@
+/* Alison Taylor: design proposal. Type and bars follow the cover of Higher Ground (condensed capitals, a bar under each
+   line); blues run from the cover's night to the teal of Alison's Substack (#125c75, #6d99a8). Ochre is kept for one
+   thing only: Alison speaking in the member area. */
+:root{
+  --deep:#071a2f; --deep-2:#0d2742; --teal:#125c75; --teal-ink:#125c75; --mist:#a9ccd8; --tide:#6d99a8;
+  --paper:#f4f7f8; --stone:#e1e9ec; --ink:#0c1c2b; --muted:#4b5f6b; --line:#c6d2d8;
+  --on-deep:#eaf1f4; --on-deep-muted:#b3c5cf; --deep-line:#27455f; --ochre:#8a4b10; --ochre-lite:#fbf1e4; --ochre-line:#dcb789;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --serif:"Barlow Condensed","Arial Narrow",sans-serif; --sans:"Source Sans 3",system-ui,-apple-system,sans-serif;
+  --wrap:1180px; --r:3px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:400 18px/1.6 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.2vw,84px);text-transform:uppercase;letter-spacing:.005em}
+h2{font-size:clamp(32px,3.8vw,50px)}
+h3{font-size:26px;line-height:1.14}
+p{margin:0 0 1em;max-width:64ch}
+section{padding:88px 0}
+.dark{background:var(--deep);color:var(--on-deep)}
+.dark p{color:var(--on-deep-muted)}
+.stone{background:var(--stone)}
+.lede{font-size:21px;line-height:1.55;color:var(--muted)}
+.dark .lede{color:var(--on-deep-muted)}
+.eyebrow{font:600 15px/1.2 var(--sans);color:var(--teal-ink);margin:0 0 14px}
+.dark .eyebrow{color:var(--mist)}
+.small{font-size:15px;color:var(--muted)}
+.dark .small{color:var(--on-deep-muted)}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--ink);padding:10px 14px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--tide);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 17px/1.15 var(--sans);text-decoration:none;padding:14px 22px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:#0c475b}
+.dark .btn-primary{background:var(--mist);color:var(--deep)}
+.dark .btn-primary:hover{background:#c6dfe7}
+.btn-ghost{border-color:var(--tide);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--ink)}
+.dark .btn-ghost{color:var(--on-deep)}
+.dark .btn-ghost:hover{border-color:var(--on-deep)}
+.btn[disabled]{opacity:.55;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.link{font-weight:600;text-underline-offset:4px}
+
+.proposal{background:#fff4cf;color:#453800;font-size:14px;line-height:1.4;text-align:center;padding:8px 16px}
+.proposal a{font-weight:600}
+header.site{background:var(--deep);color:var(--on-deep);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:70px}
+.brand{font:600 27px/1 var(--display);text-transform:uppercase;text-decoration:none;color:#fff;white-space:nowrap}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:17px}
+.nav ul a{text-decoration:none;color:var(--on-deep-muted);padding:6px 0;border-bottom:4px solid transparent}
+.nav ul a:hover{color:#fff}
+.nav ul a[aria-current]{color:#fff;border-color:var(--tide)}
+.nav .btn{padding:10px 16px;font-size:16px;background:var(--mist);color:var(--deep)}
+.nav .btn:hover{background:#c6dfe7}
+.nav .only-small{display:none}
+.menu-btn{display:none;background:none;border:1px solid var(--deep-line);color:#fff;border-radius:var(--r);padding:9px 13px;font:600 15px var(--sans);cursor:pointer}
+
+/* home hero: the cover's barred lines, with the portrait standing on the section's lower edge */
+.hero{padding:0;overflow:hidden;background:linear-gradient(115deg,var(--deep) 42%,#0f4258 78%,var(--teal))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.8fr);gap:48px;align-items:end}
+.hero-copy{padding:84px 0 88px}
+.barred{display:block}
+.barred span{display:table;padding:0 .12em 0 0;border-bottom:.13em solid rgba(169,204,216,.42);margin-bottom:.12em}
+.barred span:nth-child(2){margin-left:.55em}
+.barred span:nth-child(3){margin-left:0}
+.hero .lede{margin:26px 0 0;max-width:46ch;color:var(--on-deep)}
+.hero img{align-self:end;justify-self:end;width:min(100%,430px)}
+.page-hero{padding:72px 0 64px}
+.page-hero h1{font-size:clamp(40px,5.2vw,68px);max-width:19ch}
+.page-hero .lede{margin:22px 0 0}
+
+/* topics: a bar under each name, as long as what Alison has published on it */
+.terrain{list-style:none;margin:44px 0 0;padding:0}
+.terrain a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:6px 36px;align-items:baseline;text-decoration:none;padding:22px 0 0}
+.terrain strong{font:600 clamp(26px,3vw,38px)/1.05 var(--display)}
+.terrain span{color:var(--muted)}
+.terrain em{font-style:normal;color:var(--muted);font-size:16px;white-space:nowrap}
+.terrain i{grid-column:1/-1;display:block;height:7px;background:var(--stone);margin-top:12px;position:relative}
+.terrain i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--tide);transition:background .2s}
+.terrain a:hover i::after{background:var(--teal)}
+.terrain a:hover strong{color:var(--teal)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.book{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:64px;align-items:center}
+.book img{border-radius:var(--r)}
+.dark .book img{box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.plain{list-style:none;margin:20px 0;padding:0}
+.plain li{padding:11px 0;border-top:1px solid var(--line);max-width:64ch}
+.dark .plain li{border-color:var(--deep-line);color:var(--on-deep-muted)}
+blockquote{margin:0 0 1.2em;padding:0;font-size:21px;line-height:1.5}
+.src{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+
+/* pieces: posts and outside work, one row each */
+.pieces{list-style:none;margin:28px 0 0;padding:0}
+.pieces li{border-top:1px solid var(--line)}
+.pieces a{display:grid;grid-template-columns:148px minmax(0,1fr) auto;gap:4px 28px;padding:18px 0;text-decoration:none}
+.pieces .t{font:600 23px/1.18 var(--display)}
+.pieces a:hover .t{color:var(--teal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pieces .s{grid-column:2;color:var(--muted);font-size:17px;line-height:1.45;max-width:68ch}
+.pieces time,.pieces .k{font-size:15px;color:var(--muted);padding-top:4px}
+.pieces .k{text-align:right;grid-column:3;grid-row:1/3}
+.lead{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+.lead a{background:#fff;border-top:7px solid var(--tide);padding:24px 24px 22px;text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.lead a:hover{border-color:var(--teal)}
+.lead p{margin:0;color:var(--muted);font-size:17px}
+.lead .small{margin-top:auto;padding-top:8px}
+
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:32px}
+.offer{background:#fff;padding:28px;display:flex;flex-direction:column;align-items:flex-start;color:var(--ink)}
+.offer h3{margin:4px 0 12px}
+.offer p{font-size:17px}
+.offer .kind{font-size:15px;color:var(--teal-ink);font-weight:600;margin:0}
+.offer .btn{margin-top:auto}
+.offer.proposed{background:#fff8e2;outline:2px dashed #c9a93a;outline-offset:-2px}
+.offer.proposed .kind{color:#6a5200}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:7px solid var(--tide);margin-top:28px}
+.tiers div{padding:22px 24px 0 0}
+.tiers p{font-size:17px}
+
+.filters{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:14px;align-items:end;margin:0 0 12px}
+.filters label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.filters input,.filters select{font:400 17px var(--sans);padding:11px 12px;border:1px solid #7f939d;border-radius:var(--r);background:#fff;color:var(--ink);width:100%}
+.prose h2{font-size:32px;margin:1.6em 0 .5em}
+.form{display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.form input{font:400 17px var(--sans);padding:12px 14px;border:1px solid #7f939d;border-radius:var(--r);background:#fff;color:var(--ink);width:100%}
+.status{font-size:16px;min-height:1.4em;margin:0}
+.status.err{color:#a3261b}
+
+footer.site{background:var(--deep);color:var(--on-deep-muted);padding:48px 0 40px;font-size:16px}
+footer.site .wrap{display:grid;grid-template-columns:1fr auto;gap:24px 48px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer.site p{margin:0;max-width:70ch}
+footer.site a:hover{color:#fff}
+
+@media (max-width:960px){
+  section{padding:64px 0}
+  .nav ul,.nav>.btn{display:none}
+  .menu-btn{display:block}
+  .nav .only-small{display:block}
+  .nav.open ul{display:flex;flex-direction:column;gap:6px;position:absolute;top:100%;left:0;right:0;background:var(--deep);padding:12px 28px 26px;font-size:20px}
+  .split,.book,.lead,.tiers{grid-template-columns:1fr;gap:28px}
+  .tiers{gap:0}
+  .book img{max-width:260px}
+}
+@media (max-width:700px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .hero .wrap{grid-template-columns:1fr;gap:0}
+  .hero-copy{padding:52px 0 36px}
+  .hero img{justify-self:center;width:min(78%,300px)}
+  .terrain a{grid-template-columns:1fr auto}
+  .terrain span{grid-column:1/-1}
+  .terrain strong{grid-column:1}
+  .terrain em{grid-column:2;grid-row:1}
+  .pieces a{grid-template-columns:1fr auto;padding:16px 0}
+  .pieces .t,.pieces .s{grid-column:1/-1}
+  .pieces .t{grid-row:2}
+  .pieces .k{grid-column:2;grid-row:1}
+  .pieces .k br{display:none}
+  .pieces .k small{font-size:inherit}
+  .filters{grid-template-columns:1fr}
+  .actions .btn{width:100%}
+  footer.site .wrap{grid-template-columns:1fr}
+}
