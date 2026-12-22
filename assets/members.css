@@ -12,6 +12,9 @@
 .chip:hover{border-color:var(--ink)}
 .starters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 
+/* each scrolling area holds its own screen-reader-only labels; without this they stretch the page behind it */
+.m-main,.m-nav,.m-gate,.log{position:relative}
+
 /* signed out: a single card */
 .m-gate{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 20px}
 .m-gate[hidden]{display:none}
