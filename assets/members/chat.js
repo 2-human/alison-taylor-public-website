@@ -3,7 +3,7 @@
 // or the assistant, simply appears here with their name on it. The conversation document carries the state shown:
 //   mode "host"    a host is in the thread; pending.dueAt is when the assistant answers if no host has
 //   claim          the assistant is writing · feedback { on, state }: the question under the assistant's answer
-import { $, esc, render, sourceCards, norm } from "./md.js?v=3692c15873";
+import { $, esc, render, sourceCards, norm } from "./md.js?v=953e7790aa";
 
 let ctx, T, convId = null, unsub = null, unsubConv = null, msgs = [], conv = null, live = null, busy = false, tick = null, skew = 0;
 const narrow = window.matchMedia("(max-width:900px)"), CLAIM_MS = 150000;
@@ -104,8 +104,10 @@ async function choose(choice, b) {
 // the strip above the box: who has the thread, and the countdown while a message waits for a host
 function state() {
   clearTimeout(tick);
-  const on = !!conv && conv.mode === "host";
+  // someone who can step in is here, or has just been asked by name and has a minute to reply
+  const here = conv?.mode === "host", on = here || !!conv?.pending;
   $("m-state").hidden = !on; if (!on) return;
+  const title = here ? T.withHost : T.hostAsked; if ($("m-state-title").textContent !== title) $("m-state-title").textContent = title;
   const left = conv.pending ? Math.ceil((conv.pending.dueAt - Date.now() - skew) / 1000) : null;
   const note = left == null ? T.withHostNote : left > 0 ? T.waiting.replace("{s}", left) : T.waitingSoon;
   if ($("m-state-note").textContent !== note) $("m-state-note").textContent = note;

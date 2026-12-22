@@ -2,12 +2,12 @@
 // column for whatever is open, and the conversation drawer on the right. The page holds no data: Resources come from
 // the public site's own index, everything personal from Firestore (rules: the member's own company and conversations)
 // and the chat service (which checks the sign-in itself).
-import { $, esc } from "./md.js?v=3692c15873";
-import * as chat from "./chat.js?v=3692c15873";
-import * as resources from "./resources.js?v=3692c15873";
-import * as conversations from "./conversations.js?v=3692c15873";
-import * as uploads from "./uploads.js?v=3692c15873";
-import * as account from "./account.js?v=3692c15873";
+import { $, esc } from "./md.js?v=953e7790aa";
+import * as chat from "./chat.js?v=953e7790aa";
+import * as resources from "./resources.js?v=953e7790aa";
+import * as conversations from "./conversations.js?v=953e7790aa";
+import * as uploads from "./uploads.js?v=953e7790aa";
+import * as account from "./account.js?v=953e7790aa";
 
 const T = JSON.parse($("m-text").textContent);
 const SDK = "https://www.gstatic.com/firebasejs/10.12.0/";
@@ -87,8 +87,8 @@ async function boot() {
       localStorage.removeItem(KEY); history.replaceState(null, "", location.pathname);
     }).catch((e) => {
       history.replaceState(null, "", location.pathname);
-      $("m-denied-why").textContent = /admin-restricted|user-disabled|user-not-found/.test(e.code || "") ? "" : (e.message || "");
-      showGate("m-denied"); return "denied";
+      if (/admin-restricted|user-disabled|user-not-found/.test(e.code || "")) { $("m-denied-why").textContent = ""; showGate("m-denied"); return "denied"; }
+      console.warn("sign-in link", e.code || e); $("m-signin-err").textContent = T.linkFailed;   // used, expired or for another address: offer a new one
     });
   }
   if ((await finishing) === "denied") return;
