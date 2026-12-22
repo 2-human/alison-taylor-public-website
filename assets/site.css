@@ -62,7 +62,7 @@ header.site{background:var(--deep);color:var(--on-deep);position:sticky;top:0;z-
 .nav .only-small{display:none}
 .menu-btn{display:none;background:none;border:1px solid var(--deep-line);color:#fff;border-radius:var(--r);padding:9px 13px;font:600 15px var(--sans);cursor:pointer}
 
-/* home hero: the cover's barred lines, with the portrait standing on the section's lower edge */
+/* home hero: barred lines, with the portrait standing on the section's lower edge */
 .hero{padding:0;overflow:hidden;background:linear-gradient(115deg,var(--deep) 42%,#0f4258 78%,var(--teal))}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.8fr);gap:48px;align-items:end}
 .hero-copy{padding:84px 0 88px}
@@ -76,7 +76,7 @@ header.site{background:var(--deep);color:var(--on-deep);position:sticky;top:0;z-
 .page-hero h1{font-size:clamp(40px,5.2vw,68px);max-width:19ch}
 .page-hero .lede{margin:22px 0 0}
 
-/* topics: a bar under each name, as long as what Alison has published on it */
+/* topics: a bar under each name, as long as what has been published on it */
 .terrain{list-style:none;margin:44px 0 0;padding:0}
 .terrain a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:6px 36px;align-items:baseline;text-decoration:none;padding:22px 0 0}
 .terrain strong{font:600 clamp(26px,3vw,38px)/1.05 var(--display)}

@@ -1,15 +1,19 @@
 // Small shared helpers: escaping, a safe Markdown subset for answers, citation links, dates.
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LANG = document.documentElement.lang || "en";   // dates follow the page's language
 export const $ = (id) => document.getElementById(id);
 export const fmtDate = (d) => {
   if (!d) return "";
   const x = typeof d === "number" ? new Date(d) : new Date(String(d).length === 10 ? d + "T12:00:00Z" : d);
-  return isNaN(x) ? "" : x.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
+  return isNaN(x) ? "" : x.toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" });
 };
 export const fmtWhen = (ms) => {
   const x = new Date(ms), now = new Date();
-  return x.toDateString() === now.toDateString() ? x.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : fmtDate(ms);
+  return x.toDateString() === now.toDateString() ? x.toLocaleTimeString(LANG, { hour: "numeric", minute: "2-digit" }) : fmtDate(ms);
 };
+
+// a conversation kept from before the single thread: the team's reply was "staff"; shown as a host's message
+export const norm = (m) => (m.from === "staff" ? { ...m, from: "host" } : m);
 
 // where a source opens: a post in Resources, a company document in Your uploads, a page of the public site on the site
 export const sourceHref = (s) => (s.path || "").startsWith("upload:") ? "#/uploads/doc/" + encodeURIComponent(s.path.slice(7))

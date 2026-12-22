@@ -1,13 +1,13 @@
-// The conversation: one thread shared by the member, the assistant and Alison. There is one box to write in; the server
-// decides who answers (tools/assistant/thread.mjs). Messages arrive live from Firestore, so whoever writes next, Alison
+// The conversation: one thread shared by the member, the assistant and whoever may step in (the host). There is one box to write in; the server
+// decides who answers (core/assistant/thread.mjs). Messages arrive live from Firestore, so whoever writes next, a host
 // or the assistant, simply appears here with their name on it. The conversation document carries the state shown:
-//   mode "alison"  Alison is in the thread; pending.dueAt is when the assistant answers if Alison has not
+//   mode "host"    a host is in the thread; pending.dueAt is when the assistant answers if no host has
 //   claim          the assistant is writing · feedback { on, state }: the question under the assistant's answer
-import { $, esc, render, sourceCards } from "./md.js?v=20a92dde4d";
+import { $, esc, render, sourceCards, norm } from "./md.js?v=3692c15873";
 
 let ctx, T, convId = null, unsub = null, unsubConv = null, msgs = [], conv = null, live = null, busy = false, tick = null, skew = 0;
 const narrow = window.matchMedia("(max-width:900px)"), CLAIM_MS = 150000;
-const lastKey = () => "at-conv-" + ctx.user.uid;
+const lastKey = () => T.id + "-conv-" + ctx.user.uid;
 
 export function init(c) {
   ctx = c; T = c.T;
@@ -42,7 +42,7 @@ export function open(id) {
       draw();
     }, () => {});
     unsub = F.onSnapshot(F.query(F.collection(db, base + "/messages"), F.where("owner", "==", ctx.user.uid), F.orderBy("at")), (s) => {
-      msgs = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+      msgs = s.docs.map((d) => norm({ id: d.id, ...d.data() }));
       settle(); draw();
       if (first) { first = false; resolve(); }
     }, (e) => {
@@ -74,7 +74,7 @@ function draw() {
 }
 function bubble(m, shown) {
   if (m.from === "note") return `<p class="note">${esc(m.kind === "cap" ? T.noteCap : T.noteHandback)}</p>`;
-  if (m.from === "alison") return `<div class="msg alison"><img src="${esc(ctx.SITE)}assets/portrait.webp" alt="" width="34" height="34"><span class="who">${esc(m.fromName || T.alison)}</span><p>${esc(m.text)}</p></div>`;
+  if (m.from === "host") return `<div class="msg host${T.hostImage ? "" : " plain"}">${T.hostImage ? `<img src="${esc(ctx.SITE + T.hostImage)}" alt="" width="34" height="34">` : ""}<span class="who">${esc(m.fromName || T.host)}</span><p>${esc(m.text)}</p></div>`;
   if (m.from === "assistant") {
     const n = (m.sources || []).length;
     return `<button class="msg bot" type="button" data-id="${m.id}"${shown === m.id ? ' aria-current="true"' : ""}><span class="who">${esc(T.assistant)} · ${n ? n + " " + esc(n === 1 ? T.source : T.sources) : esc(T.noSources)}</span><span class="pv">${esc(m.text.replace(/\s*\[\d+\]/g, "").slice(0, 220))}</span><span class="visually-hidden">${esc(T.showAnswer)}</span></button>`;
@@ -88,7 +88,7 @@ function pendingBubbles() {
   return (mine ? `<div class="msg you"><span class="who">${esc(T.you)}</span><p>${esc(live.q)}</p></div>` : "")
     + (w ? `<p class="note${live && live.err ? " status err" : ""}">${esc(live && live.err ? live.err : T.writing)}</p>` : "");
 }
-// the question under the latest answer; it goes when the member writes on, chooses, or Alison replies
+// the question under the latest answer; it goes when the member writes on, chooses, or a host replies
 function feedback() {
   const f = conv && conv.feedback; if (!f || (live && !live.done) || writing()) return "";
   const a = msgs.find((m) => m.id === f.on); if (!a) return "";
@@ -101,13 +101,13 @@ async function choose(choice, b) {
   const r = await ctx.authed("/feedback", { method: "POST", body: JSON.stringify({ conversationId: convId, on: conv.feedback.on, choice }) }).catch(() => null);
   if (!r || !r.ok) { draw(); alert(T.loadFailedItem); } else $("m-q").focus();
 }
-// the strip above the box: who has the thread, and the countdown while a message waits for Alison
+// the strip above the box: who has the thread, and the countdown while a message waits for a host
 function state() {
   clearTimeout(tick);
-  const on = !!conv && conv.mode === "alison";
+  const on = !!conv && conv.mode === "host";
   $("m-state").hidden = !on; if (!on) return;
   const left = conv.pending ? Math.ceil((conv.pending.dueAt - Date.now() - skew) / 1000) : null;
-  const note = left == null ? T.withAlisonNote : left > 0 ? T.waiting.replace("{s}", left) : T.waitingSoon;
+  const note = left == null ? T.withHostNote : left > 0 ? T.waiting.replace("{s}", left) : T.waitingSoon;
   if ($("m-state-note").textContent !== note) $("m-state-note").textContent = note;
   $("m-summon").hidden = !conv.pending; $("m-summon").disabled = busy;
   if (left > 0) tick = setTimeout(state, 1000);
@@ -140,7 +140,7 @@ async function post(body) {
         if (ev.type === "conversation") { stored = true; if (ev.id !== convId) { await open(ev.id); live = mine; draw(); } }
         else if (ev.type === "text") { if (!mine.text) { mine.text = ev.text; if (live === mine) ctx.go("#/answer/live"); } else mine.text += ev.text; paintLive(); }
         else if (ev.type === "sources") { mine.sources = ev.sources || []; mine.id = ev.messageId; }
-        else if (ev.type === "waiting" || ev.type === "dropped" || ev.type === "cap") quiet = true;   // Alison's thread: the listener brings what comes next
+        else if (ev.type === "waiting" || ev.type === "dropped" || ev.type === "cap") quiet = true;   // a host's thread: the listener brings what comes next
         else if (ev.type === "error") throw new Error(ev.message);
       }
     }

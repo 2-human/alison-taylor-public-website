@@ -1,9 +1,10 @@
 // Account: Profile, Access, Billing. Everything comes from the chat service's /account, for the signed-in member's own
 // company only (the token's tenant). Plans are recorded by the staff in the hub; no payments are taken.
-import { esc, fmtDate } from "./md.js?v=20a92dde4d";
+import { esc, fmtDate } from "./md.js?v=3692c15873";
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 const size = (b) => (b >= 1024 ** 3 ? (b / 1024 ** 3).toFixed(1) + " GB" : b >= 1024 ** 2 ? (b / 1024 ** 2).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB");
-const money = (n, cur) => { try { return new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(n); } catch { return n + " " + (cur || ""); } };
+const T = JSON.parse(document.getElementById("m-text").textContent);
+const money = (n, cur) => { try { return new Intl.NumberFormat(document.documentElement.lang || "en", { style: "currency", currency: cur || T.currency }).format(n); } catch { return n + " " + (cur || ""); } };
 
 export async function view(ctx, main, parts = []) {
   const T = ctx.T, part = parts[0] || "profile";

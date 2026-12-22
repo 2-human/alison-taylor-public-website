@@ -1,17 +1,17 @@
-// Alison member app: email-link sign-in (invited accounts only), then a three-part app: left navigation, the main
+// Member app: email-link sign-in (invited accounts only), then a three-part app: left navigation, the main
 // column for whatever is open, and the conversation drawer on the right. The page holds no data: Resources come from
 // the public site's own index, everything personal from Firestore (rules: the member's own company and conversations)
-// and the at-assistant service (which checks the sign-in itself).
-import { $, esc } from "./md.js?v=20a92dde4d";
-import * as chat from "./chat.js?v=20a92dde4d";
-import * as resources from "./resources.js?v=20a92dde4d";
-import * as conversations from "./conversations.js?v=20a92dde4d";
-import * as uploads from "./uploads.js?v=20a92dde4d";
-import * as account from "./account.js?v=20a92dde4d";
+// and the chat service (which checks the sign-in itself).
+import { $, esc } from "./md.js?v=3692c15873";
+import * as chat from "./chat.js?v=3692c15873";
+import * as resources from "./resources.js?v=3692c15873";
+import * as conversations from "./conversations.js?v=3692c15873";
+import * as uploads from "./uploads.js?v=3692c15873";
+import * as account from "./account.js?v=3692c15873";
 
 const T = JSON.parse($("m-text").textContent);
 const SDK = "https://www.gstatic.com/firebasejs/10.12.0/";
-const KEY = "at-signin-email";
+const KEY = T.id + "-signin-email";   // the proposal sites share one address, so every key carries the hub's id
 const STAFF = ["admin", "team"];
 
 // everything the views share
@@ -35,7 +35,7 @@ const views = {
       <h2 class="m-try">${esc(T.tryThese)}</h2><div class="starters">${T.starters.map((q) => `<button class="chip" type="button">${esc(q)}</button>`).join("")}</div><p class="notice">${esc(T.notice)}</p>`;
     main.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => chat.ask(b.textContent)));
   },
-  resources: (main, parts) => resources.shelf(ctx, main, parts[0] || "posts"),
+  resources: (main, parts) => resources.shelf(ctx, main, parts[0]),
   read: (main, parts) => resources.read(ctx, main, "/" + parts.join("/")),
   answer: (main, parts) => chat.showAnswer(main, parts[0], parts[1]),
   conversations: (main, parts) => parts[0] ? conversations.transcript(ctx, main, parts[0]) : conversations.list(ctx, main),
@@ -76,8 +76,8 @@ async function boot() {
   Object.assign(ctx, { A, F, auth: A.getAuth(app), db: F.getFirestore(app), app, SDK });
   // on this Mac only, with ?emulators in the address: the local Firebase emulators and the local service
   if (location.hostname === "localhost" && (new URLSearchParams(location.search).has("emulators") || sessionStorage.getItem("emulators"))) {
-    sessionStorage.setItem("emulators", "1"); ctx.API = "http://localhost:8787"; window.atTest = ctx;
-    A.connectAuthEmulator(ctx.auth, "http://localhost:9330", { disableWarnings: true }); F.connectFirestoreEmulator(ctx.db, "localhost", 8330);
+    sessionStorage.setItem("emulators", "1"); ctx.API = "http://localhost:8787"; window.memberTest = ctx;
+    A.connectAuthEmulator(ctx.auth, `http://localhost:${T.emulators.auth}`, { disableWarnings: true }); F.connectFirestoreEmulator(ctx.db, "localhost", T.emulators.firestore);
   }
 
   let finishing = Promise.resolve();
@@ -98,7 +98,7 @@ async function boot() {
     const t = await user.getIdTokenResult(true);
     const role = t.claims.role, staff = STAFF.includes(role);
     if (role !== "member" && !staff) { $("m-denied-why").textContent = ""; return showGate("m-denied"); }
-    const tenant = typeof t.claims.tenant === "string" ? t.claims.tenant : staff ? "alison" : null;
+    const tenant = typeof t.claims.tenant === "string" ? t.claims.tenant : staff ? T.id : null;
     if (!tenant) { $("m-denied-why").textContent = T.noCompany || ""; return showGate("m-denied"); }
     Object.assign(ctx, { user, role, tenant, staff });
     $("m-who").textContent = user.email;
