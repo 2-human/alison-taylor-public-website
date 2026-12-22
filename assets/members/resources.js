@@ -1,7 +1,7 @@
 // Resources: Alison's posts and outside work (the site's index, members/resources.json: titles, Alison's summary lines and
 // links; the full text stays on Substack) and the member library (Firestore library/, files in Storage, members only).
-import { esc, fmtDate, render } from "./md.js?v=4648d3b96d";
-import * as chat from "./chat.js?v=4648d3b96d";
+import { esc, fmtDate, render } from "./md.js?v=c0a6a14a05";
+import * as chat from "./chat.js?v=c0a6a14a05";
 
 const SHELVES = {
   posts: { title: "posts", pick: (i) => i.type === "essay" }, weekly: { title: "weekly", pick: (i) => i.type === "weekly" },
